@@ -1,20 +1,46 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# WebAR Studio (Next.js + MindAR)
 
-# Run and deploy your AI Studio app
+Plataforma WebAR estilo Stories AR para criação de experiências com image tracking.
 
-This contains everything you need to run your app locally.
+## Stack
+- Next.js 14 (App Router)
+- TypeScript
+- TailwindCSS
+- shadcn/ui (componentes base)
+- React Hook Form + Zod
+- Axios
+- MindAR + Three.js
+- Cloudinary (storage)
+- JSON local para persistência temporária
 
-View your app in AI Studio: https://ai.studio/apps/drive/1lXwRLM5nyLHFna8tIwVTuBXIrKtyTRnn
+## Como rodar
+1. Instale dependências:
+   ```bash
+   npm install
+   ```
+2. Configure variáveis:
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Preencha dados do Cloudinary em `.env.local`.
+4. Rode o projeto:
+   ```bash
+   npm run dev
+   ```
+5. Acesse `http://localhost:3000`.
 
-## Run Locally
+## Fluxo
+- Crie projeto enviando nome + imagem + vídeo MP4
+- API valida formatos e tamanho do vídeo (até 15MB)
+- Upload para Cloudinary
+- Geração de slug público em `/ar/[slug]`
+- Geração de QR Code automática
 
-**Prerequisites:**  Node.js
+## APIs
+- `POST /api/create`
+- `GET /api/project/[slug]`
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Observações de AR
+- Página AR exige clique em **Start AR** (compatibilidade iOS Safari)
+- Vídeo inicia ao detectar target e pausa ao perder tracking
+- `muted` + `playsInline` para autoplay mobile
